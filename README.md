@@ -27,13 +27,21 @@ make init
 
 2. (Optional) Edit `.env` values for custom ports or image tags.
 
-3. Start all core services:
+3. Check the configuration before starting any services.
 
 ```bash
-docker compose up -d --build
+make validate
 ```
 
-4. Initial credentials:
+This [Makefile](Makefile) target checks for `docker-compose.yml`, `settings.xml`
+and `.env.example`, then asks Compose to resolve the configuration with
+`.env`. Expect `Compose configuration is valid` on success. Stop here for a
+configuration-only check. Keep the output of `make config` private because
+it includes resolved values.
+
+4. To build and start the services in the background, run `make up`.
+
+5. Initial credentials:
 
 - GitLab root password:
   ```bash
